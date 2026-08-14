@@ -1,29 +1,33 @@
 #!/usr/bin/env node
-import React from 'react';
-import {render} from 'ink';
-import meow from 'meow';
-import App from './app.js';
+//import React from 'react';
+//import {render} from 'ink';
+//import Clock from './components/clock.tsx';
 
-const cli = meow(
-	`
-	Usage
-	  $ terminal-dashboard
+//render(<Clock name={"Demirhan"} />);
+//
+import React, { useState, useEffect } from "react";
+import { render, Text, Box } from "ink";
 
-	Options
-		--name  Your name
+type ClockProps = {
+	name: string;
+};
 
-	Examples
-	  $ terminal-dashboard --name=Jane
-	  Hello, Jane
-`,
-	{
-		importMeta: import.meta,
-		flags: {
-			name: {
-				type: 'string',
-			},
-		},
-	},
-);
+const Clock = ({ name }: ClockProps) => {
+	const [time, setTime] = useState(new Date());
 
-render(<App name={cli.flags.name} />);
+	useEffect(() => {
+		const timer = setInterval(() => {
+			setTime(new Date());
+		}, 1000);
+		return () => clearInterval(timer);
+	}, []);
+
+	return (
+		<Box flexDirection="column">
+			<Text color="green">Hello, {name}! 👋</Text>
+			<Text color="cyan">Current time: {time.toLocaleTimeString()}</Text>
+		</Box>
+	);
+};
+
+render(<Clock name="Demirhan" />);
